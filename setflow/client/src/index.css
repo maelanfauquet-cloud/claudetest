@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-bg-base text-text-primary font-body antialiased;
+    background-image:
+      radial-gradient(900px 600px at 85% -10%, rgba(255, 107, 53, 0.08), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgba(107, 142, 215, 0.06), transparent 60%);
+  }
+  ::selection {
+    background: rgba(255, 107, 53, 0.35);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-btn px-5 py-2.5
+           font-medium text-white transition
+           bg-gradient-to-r from-accent to-accent-light
+           hover:brightness-110 active:brightness-95
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-btn px-4 py-2
+           font-medium text-text-primary transition
+           border border-border bg-bg-card hover:bg-bg-hover
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+  .card {
+    @apply bg-bg-card border border-border rounded-card;
+  }
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-badge px-2 py-1 text-xs font-medium;
+  }
+  .skeleton {
+    @apply rounded-md;
+    background: linear-gradient(90deg, #131320 0%, #1A1A2E 50%, #131320 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+}
